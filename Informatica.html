@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Informática – 4.° Grado</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0F172A;
+  --card: #1E293B;
+  --card2: #162032;
+  --border: #334155;
+  --text: #F1F5F9;
+  --muted: #94A3B8;
+  --c1: #38BDF8;   /* sky   */
+  --c2: #A78BFA;   /* violet */
+  --c3: #34D399;   /* emerald */
+  --c4: #FBBF24;   /* amber */
+  --c5: #F87171;   /* red   */
+  --c6: #FB923C;   /* orange */
+  --c7: #E879F9;   /* fuchsia */
+  --c8: #60A5FA;   /* blue  */
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(15,23,42,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:10px 16px;
+  display:flex;align-items:center;gap:8px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+nav::-webkit-scrollbar{display:none;}
+.nav-pill{
+  white-space:nowrap;
+  padding:6px 14px;border-radius:30px;
+  font-size:.78rem;font-weight:700;
+  border:1.5px solid transparent;
+  cursor:pointer;transition:all .2s;
+  text-decoration:none;color:var(--muted);
+}
+.nav-pill:hover{color:var(--text);border-color:var(--border);}
+.nav-pill.active{color:#0F172A;}
+
+/* ── HERO ── */
+.hero{
+  text-align:center;
+  padding:56px 24px 48px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 50%, rgba(56,189,248,.12) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 80% 40%, rgba(167,139,250,.12) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(56,189,248,.12);
+  border:1.5px solid rgba(56,189,248,.3);
+  border-radius:30px;padding:6px 16px;
+  font-size:.8rem;font-weight:700;color:var(--c1);
+  margin-bottom:20px;
+  animation:fadeDown .6s ease both;
+}
+.hero h1{
+  font-family:'Fredoka One',sans-serif;
+  font-size:clamp(2rem,8vw,3.2rem);
+  line-height:1.1;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:fadeDown .6s .1s ease both;opacity:0;
+}
+.hero p{
+  margin-top:12px;color:var(--muted);
+  font-size:1rem;max-width:500px;margin-inline:auto;
+  animation:fadeDown .6s .2s ease both;opacity:0;
+}
+.temas-grid{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+  margin-top:28px;
+  animation:fadeDown .6s .3s ease both;opacity:0;
+}
+.tema-chip{
+  padding:6px 14px;border-radius:20px;
+  font-size:.78rem;font-weight:700;
+  border:1.5px solid;cursor:pointer;
+  transition:transform .15s,box-shadow .15s;
+  text-decoration:none;
+}
+.tema-chip:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.3);}
+
+/* ── SECTION ── */
+.section{
+  max-width:780px;margin:0 auto;
+  padding:0 16px 60px;
+}
+.section-title{
+  display:flex;align-items:center;gap:14px;
+  padding:20px 0 18px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:24px;
+}
+.section-emoji{
+  width:52px;height:52px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;flex-shrink:0;
+}
+.section-title h2{
+  font-family:'Fredoka One',sans-serif;
+  font-size:1.6rem;line-height:1.1;
+}
+.section-title p{font-size:.85rem;color:var(--muted);margin-top:2px;}
+
+/* ── CARDS ── */
+.info-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:22px 24px;
+  margin-bottom:16px;
+  position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
+}
+.info-card:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.3);}
+.info-card::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:3px;
+}
+.info-card h3{
+  font-family:'Fredoka One',sans-serif;
+  font-size:1.15rem;margin-bottom:10px;
+  display:flex;align-items:center;gap:8px;
+}
+.info-card p,.info-card li{
+  font-size:.92rem;line-height:1.65;color:#CBD5E1;
+}
+.info-card ul,.info-card ol{
+  padding-left:20px;margin-top:8px;display:flex;flex-direction:column;gap:4px;
+}
+.highlight{
+  background:rgba(56,189,248,.1);
+  border:1px solid rgba(56,189,248,.25);
+  border-radius:10px;padding:12px 16px;
+  margin-top:12px;font-size:.88rem;
+  color:var(--c1);font-weight:600;
+}
+.highlight.green{
+  background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.25);color:var(--c3);
+}
+.highlight.amber{
+  background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.25);color:var(--c4);
+}
+.highlight.red{
+  background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.25);color:var(--c5);
+}
+
+/* ── TIMELINE ── */
+.timeline{display:flex;flex-direction:column;gap:0;}
+.tl-item{
+  display:flex;gap:16px;
+  padding-bottom:24px;
+  position:relative;
+}
+.tl-item:not(:last-child)::after{
+  content:'';
+  position:absolute;left:19px;top:40px;bottom:0;
+  width:2px;background:var(--border);
+}
+.tl-dot{
+  width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+  border:2px solid;
+  background:var(--card);
+  position:relative;z-index:1;
+}
+.tl-body{flex:1;}
+.tl-year{
+  font-size:.72rem;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;margin-bottom:2px;
+}
+.tl-body h4{font-size:.95rem;font-weight:700;margin-bottom:4px;}
+.tl-body p{font-size:.85rem;color:var(--muted);}
+
+/* ── COMPARAR ── */
+.compare{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  margin-top:12px;
+}
+.compare-col{
+  border-radius:14px;padding:16px;
+  border:1px solid;
+}
+.compare-col h4{font-size:.88rem;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.compare-col li{font-size:.83rem;color:#CBD5E1;margin-bottom:6px;}
+
+/* ── ALGO STEPS ── */
+.algo-steps{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+.algo-step{
+  display:flex;align-items:center;gap:12px;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--border);
+  border-radius:12px;padding:12px 16px;
+}
+.step-num{
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:.85rem;flex-shrink:0;
+  color:#0F172A;
+}
+.algo-step p{font-size:.88rem;color:#CBD5E1;}
+
+/* ── RISKS ── */
+.risk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+.risk-item{
+  background:rgba(248,113,113,.07);
+  border:1px solid rgba(248,113,113,.2);
+  border-radius:14px;padding:14px 16px;
+}
+.risk-item .icon{font-size:1.4rem;margin-bottom:6px;}
+.risk-item h4{font-size:.88rem;font-weight:800;color:var(--c5);margin-bottom:4px;}
+.risk-item p{font-size:.8rem;color:var(--muted);}
+.tip-item{
+  background:rgba(52,211,153,.07);
+  border:1px solid rgba(52,211,153,.2);
+  border-radius:14px;padding:14px 16px;
+  margin-top:10px;
+  display:flex;gap:12px;align-items:flex-start;
+}
+.tip-item .icon{font-size:1.3rem;flex-shrink:0;margin-top:2px;}
+.tip-item h4{font-size:.88rem;font-weight:800;color:var(--c3);margin-bottom:3px;}
+.tip-item p{font-size:.8rem;color:var(--muted);}
+
+/* ── FAKE NEWS ── */
+.fn-steps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+.fn-step{
+  border-radius:14px;padding:14px 16px;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--border);
+  text-align:center;
+}
+.fn-step .num{
+  font-family:'Fredoka One',sans-serif;
+  font-size:1.8rem;line-height:1;
+}
+.fn-step h4{font-size:.85rem;font-weight:800;margin:6px 0 4px;}
+.fn-step p{font-size:.78rem;color:var(--muted);}
+
+/* ── DIVIDER ── */
+.divider{
+  height:1px;background:var(--border);
+  margin:8px 0 32px;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown{
+  from{opacity:0;transform:translateY(-16px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.reveal{
+  opacity:0;transform:translateY(20px);
+  transition:opacity .5s ease, transform .5s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ── PRINT ── */
+@media print{
+  nav,#printBtn{display:none;}
+  body{background:white;color:#111;}
+  .info-card{border:1px solid #ddd;break-inside:avoid;}
+  .hero h1{-webkit-text-fill-color:#1D4ED8;}
+}
+
+/* ── FOOTER ── */
+footer{
+  text-align:center;padding:32px 16px;
+  color:var(--muted);font-size:.8rem;
+  border-top:1px solid var(--border);
+}
+#printBtn{
+  display:block;width:calc(100% - 32px);max-width:780px;
+  margin:0 auto 32px;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+  color:#0F172A;border:none;border-radius:14px;
+  padding:16px;font-family:'Fredoka One',sans-serif;
+  font-size:1.1rem;cursor:pointer;
+  box-shadow:0 6px 24px rgba(56,189,248,.25);
+  transition:transform .15s,box-shadow .15s;
+}
+#printBtn:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(56,189,248,.35);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span style="font-size:.75rem;font-weight:800;color:var(--muted);white-space:nowrap;margin-right:4px;">📌 IR A:</span>
+  <a class="nav-pill" href="#chip" style="--ac:#38BDF8;">🏛️ Museo del Chip</a>
+  <a class="nav-pill" href="#timeline" style="--ac:#A78BFA;">📅 Línea del Tiempo</a>
+  <a class="nav-pill" href="#ciencia" style="--ac:#34D399;">🔬 Ciencia & Tech</a>
+  <a class="nav-pill" href="#maquina" style="--ac:#FBBF24;">⚙️ Máquinas</a>
+  <a class="nav-pill" href="#energia" style="--ac:#F87171;">⚡ Energía</a>
+  <a class="nav-pill" href="#algoritmo" style="--ac:#FB923C;">🧩 Algoritmo</a>
+  <a class="nav-pill" href="#riesgos" style="--ac:#E879F9;">🛡️ Riesgos</a>
+  <a class="nav-pill" href="#ciberacoso" style="--ac:#60A5FA;">💬 Ciberacoso</a>
+  <a class="nav-pill" href="#fakenews" style="--ac:#38BDF8;">📰 Fake News</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">📚 Material de Estudio · 4.° Grado de Primaria</div>
+  <h1>Guía Completa<br>de Informática</h1>
+  <p>Aprende todos los temas del examen con explicaciones claras, ejemplos y datos curiosos.</p>
+  <div class="temas-grid">
+    <a href="#chip" class="tema-chip" style="color:var(--c1);border-color:rgba(56,189,248,.35);">🏛️ Museo del Chip</a>
+    <a href="#timeline" class="tema-chip" style="color:var(--c2);border-color:rgba(167,139,250,.35);">📅 Línea del Tiempo</a>
+    <a href="#ciencia" class="tema-chip" style="color:var(--c3);border-color:rgba(52,211,153,.35);">🔬 Ciencia y Tecnología</a>
+    <a href="#maquina" class="tema-chip" style="color:var(--c4);border-color:rgba(251,191,36,.35);">⚙️ Las Máquinas</a>
+    <a href="#energia" class="tema-chip" style="color:var(--c5);border-color:rgba(248,113,113,.35);">⚡ Fuentes de Energía</a>
+    <a href="#algoritmo" class="tema-chip" style="color:var(--c6);border-color:rgba(251,146,60,.35);">🧩 Algoritmo</a>
+    <a href="#riesgos" class="tema-chip" style="color:var(--c7);border-color:rgba(232,121,249,.35);">🛡️ Riesgos del Internet</a>
+    <a href="#ciberacoso" class="tema-chip" style="color:var(--c8);border-color:rgba(96,165,250,.35);">💬 Ciberacoso</a>
+    <a href="#fakenews" class="tema-chip" style="color:var(--c1);border-color:rgba(56,189,248,.35);">📰 Noticias Falsas</a>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════
+  1. MUSEO DEL CHIP
+══════════════════════════ -->
+<div class="section" id="chip">
+  <div class="section-title reveal">
+    <div class="section-emoji" style="background:rgba(56,189,248,.12);">🏛️</div>
+    <div>
+      <h2 style="color:var(--c1);">Museo del Chip</h2>
+      <p>La historia de los microprocesadores</p>
+    </div>
+  </div>
+
+  <div class="info-card reveal" style="border-color:rgba(56,189,248,.2);">
+    <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c1),var(--c2));"></div>
+    <h3>🤔 ¿Qué es un <em>chip</em>?</h3>
+    <p>Un <strong style="color:var(--c1);">chip</strong> (también llamado <strong>microprocesador</strong>) es una pequeña pieza electrónica —más pequeña que una uña— que contiene millones de circuitos microscópicos. Es el "cerebro" de las computadoras, teléfonos y muchos aparatos modernos.</p>
+    <div class="highlight">💡 Dato curioso: el primer microprocesador comercial fue el <strong>Intel 4004</strong>, lanzado en 1971. ¡Cabía en la palma de la mano pero era tan potente como una computadora antigua del tamaño de un cuarto!</div>
+  </div>
+
+  <div class="info-card reveal" style="border-color:rgba(56,189,248,.2);">
+    <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c1),var(--c2));"></div>
+    <h3>🏛️ ¿Qué es el Museo del Chip?</h3>
+    <p>Es un museo dedicado a <strong style="color:var(--c1);">mostrar la historia y evolución</strong> de los microprocesadores y la tecnología digital. En él puedes ver:</p>
+    <ul>
+      <li>Los primeros chips inventados décadas atrás</li>
+      <li>Cómo fue cambiando su tamaño (cada vez más pequeños)</li>
+      <li>Cómo aumentó su velocidad y capacidad</li>
+      <li>El impacto de los chips en la vida cotidiana</li>
+    </ul>
+    <div class="highlight">📌 Recuerda: el Museo del Chip nos enseña <em>cómo la tecnología creció con el tiempo</em>, desde máquinas enormes hasta dispositivos que caben en tu bolsillo.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+  2. LÍNEA DEL TIEMPO
+══════════════════════════ -->
+<div class="section" id="timeline">
+  <div class="divider"></div>
+  <div class="section-title reveal">
+    <div class="section-emoji" style="background:rgba(167,139,250,.12);">📅</div>
+    <div>
+      <h2 style="color:var(--c2);">Línea del Tiempo de la Tecnología</h2>
+      <p>Los inventos más importantes de la historia</p>
+    </div>
+  </div>
+
+  <div class="info-card reveal" style="border-color:rgba(167,139,250,.2);">
+    <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c2),var(--c7));"></div>
+    <h3>📖 ¿Qué es una línea del tiempo?</h3>
+    <p>Es una <strong style="color:var(--c2);">representación gráfica</strong> que coloca hechos o inventos en orden cronológico (del más antiguo al más reciente) para entender cómo ha cambiado algo a lo largo del tiempo.</p>
+  </div>
+
+  <div class="info-card reveal" style="border-color:rgba(167,139,250,.2);">
+    <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c2),var(--c7));"></div>
+    <h3>🗓️ Grandes hitos tecnológicos</h3>
+    <div class="timeline" style="margin-top:16px;">
+      <div class="tl-item">
+        <div class="tl-dot" style="border-color:var(--c4);color:var(--c4);">🔥</div>
+        <div class="tl-body">
+          <div class="tl-year" style="color:var(--c4);">Hace ~1 millón de años</div>
+          <h4>Fuego y primeras herramientas</h4>
+          <p>Los humanos primitivos aprendieron a usar el fuego y fabricaron herramientas de piedra.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="border-color:var(--c3);color:var(--c3);">🔧</div>
+        <div class="tl-body">
+          <div class="tl-year" style="color:var(--c3);">Hace ~5 500 años</div>
+          <h4>Invención de la rueda</h4>
+          <p>Una de las máquinas simples más importantes, que transformó el transporte y la industria.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="border-color:var(--c6);color:var(--c6);">⚙️</div>
+        <div class="tl-body">
+          <div class="tl-year" style="color:var(--c6);">Siglo XVIII – XIX</div>
+          <h4>Revolución Industrial</h4>
+          <p>Se inventaron las máquinas de vapor y comenzó la producción en fábricas a gran escala.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="border-color:var(--c1);color:var(--c1);">💻</div>
+        <div class="tl-body">
+          <div class="tl-year" style="color:var(--c1);">Años 1970 – 1980</div>
+          <h4>Computadoras personales (PC)</h4>
+          <p>Las computadoras dejaron de ser solo para científicos y llegaron a los hogares.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="border-color:var(--c2);color:var(--c2);">📱</div>
+        <div class="tl-body">
+          <div class="tl-year" style="color:var(--c2);">Años 2000 en adelante</div>
+          <h4>Teléfonos inteligentes (smartphones)</h4>
+          <p>La computadora cabió en el bolsillo: música, fotos, mapas e Internet al alcance de todos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+  3. CIENCIA Y TECNOLOGÍA
+══════════════════════════ -->
+<div class="section" id="ciencia">
+  <div class="divider"></div>
+  <div class="section-title reveal">
+    <div class="section-emoji" style="background:rgba(52,211,153,.12);">🔬</div>
+    <div>
+      <h2 style="color:var(--c3);">Relación entre Ciencia y Tecnología</h2>
+      <p>¿Cómo se ayudan entre sí?</p>
+    </div>
+  </div>
+
+  <div class="info-card reveal" style="border-color:rgba(52,211,153,.2);">
+    <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c3),var(--c1));"></div>
+    <h3>🔬 ¿Qué es la ciencia?</h3>
+    <p>La <strong style="color:var(--c3);">ciencia</strong> es el conjunto de conocimientos que obtenemos al estudiar y experimentar con la naturaleza. Nos ayuda a entender <em>cómo y por qué</em> funcionan las cosas.</p>
+  </div>
+
+  <div class="info-card reveal" style="border-color:rgba(52,211,153,.2);">
+    <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c3),var(--c1));"></div>
+    <h3>💡 ¿Qué es la tecnología?</h3>
+    <p>La <strong style="color:var(--c3);">tecnología</strong> es el uso del conocimiento científico para crear herramientas, máquinas o soluciones que mejoran la vida humana.</p>
+  </div>
+
+  <div class="info-card reveal" style="border-color:rgba(52,211,153,.2);">
+    <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c3),var(--c1));"></div>
+    <h3>🔗 ¿Cómo se relacionan?</h3>
+    <p>¡Son como compañeras inseparables! La ciencia descubre conocimiento → la tecnología lo aplica para crear inventos → esos inventos ayudan a la ciencia a descubrir más cosas.</p>
+    <div class="highlight green" style="margin-top:14px;">
+      🌡️ <strong>Ejemplo:</strong> Los científicos estudiaron la electricidad (ciencia) → los ingenieros usaron ese saber para inventar la bombilla, el teléfono y la computadora (tecnología).
+    </div>
+    <div class="highlight green">
+      💊 <strong>Otro ejemplo:</strong> La ciencia estudió las bacterias → la tecnología creó los microscopios y los antibióticos.
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+  4. LAS MÁQUINAS
+══════════════════════════ -->
+<div class="section" id="maquina">
+  <div class="divider"></div>
+  <div class="section-title reveal">
+    <div class="section-emoji" style="background:rgba(251,191,36,.12);">⚙️</div>
+    <div>
+      <h2 style="color:var(--c4);">¿Qué es una Máquina?</h2>
+      <p>Herramientas que nos facilitan la vida</p>
+    </div>
+  </div>
+
+  <div class="info-card reveal" style="border-color:rgba(251,191,36,.2);">
+    <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c4),var(--c6));"></div>
+    <h3>⚙️ Definición</h3>
+    <p>Una <strong style="color:var(--c4);">máquina</strong> es cualquier dispositivo que <strong>transforma energía</strong> para facilitar una tarea humana. Las máquinas nos permiten hacer trabajo con menos esfuerzo, más rapidez o mayor precisión.</p>
+    <div class="highlight amber">📌 Clave: <em>toda máquina necesita energía para funcionar</em> (eléctrica, mecánica, humana, etc.)</div>
+  </div>
+
+  <div class="info-card reveal" style="border-color:rgba(251,191,36,.2);">
+    <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c4),var(--c6));"></div>
+    <h3>📂 Tipos de máquinas</h3>
+    <div class="compare">
+      <div class="compare-col" style="background:rgba(251,191,36,.07);border-color:rgba(251,191,36,.25);">
+        <h4 style="color:var(--c4);">🪛 Máquinas simples</h4>
+        <ul>
+          <li>Palanca (balancín)</li>
+          <li>Polea (banderas)</li>
+          <li>Plano inclinado (rampa)</li>
+          <li>Rueda y eje</li>
+          <li>Tornillo</li>
+          <li>Cuña (hacha)</li>
+        </ul>
+      </div>
+      <div class="compare-col" style="background:rgba(251,191,36,.07);border-color:rgba(251,191,36,.25);">
+        <h4 style="color:var(--c4);">🖥️ Máquinas complejas</h4>
+        <ul>
+          <li>Computadora</li>
+          <li>Automóvil</li>
+          <li>Lavadora</li>
+          <li>Refrigerador</li>
+          <li>Bicicleta</li>
+          <li>Avión</li>
+        </ul>
+      </div>
+    </div>
+    <div class="highlight amber" style="margin-top:14px;">💡 Las máquinas complejas están formadas por varias máquinas simples unidas.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+  5. FUENTES DE ENERGÍA
+══════════════════════════ -->
+<div class="section" id="energia">
+  <div class="divider"></div>
+  <div class="section-title reveal">
+    <div class="section-emoji" style="background:rgba(248,113,113,.12);">⚡</div>
+    <div>
+      <h2 style="color:var(--c5);">Fuentes de Energía No Renovables</h2>
+      <p>Energía que se agota con el tiempo</p>
+    </div>
+  </div>
+
+  <div class="info-card reveal" style="border-color:rgba(248,113,113,.2);">
+    <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c5),var(--c6));"></div>
+    <h3>❓ ¿Qué son?</h3>
+    <p>Las <strong style="color:var(--c5);">fuentes de energía no renovables</strong> son aquellas que existen en cantidades limitadas en la Tierra. Si las usamos, se <strong>agotan para siempre</strong> porque la naturaleza tarda millones de años en crearlas.</p>
+  </div>
+
+  <div class="info-card reveal" style="border-color:rgba(248,113,113,.2);">
+    <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c5),var(--c6));"></div>
+    <h3>🛢️ Ejemplos de energía NO renovable</h3>
+    <div class="compare">
+      <div class="compare-col" style="background:rgba(248,113,113,.07);border-color:rgba(248,113,113,.25);">
+        <h4 style="color:var(--c5);">⛽ Petróleo y derivados</h4>
+        <ul>
+          <li>Se usa en autos y aviones</li>
+          <li>Produce gasolina y plásticos</li>
+          <li>Contamina al quemarse</li>
+        </ul>
+      </div>
+      <div class="compare-col" style="background:rgba(248,113,113,.07);border-color:rgba(248,113,113,.25);">
+        <h4 style="color:var(--c5);">🪨 Carbón y Gas Natural</h4>
+        <ul>
+          <li>Se usan en fábricas</li>
+          <li>Generan electricidad</li>
+          <li>Producen gases contaminantes</li>
+        </ul>
+      </div>
+    </div>
+    <div class="highlight red" style="margin-top:14px;">⚠️ Por eso es importante cuidar la energía y buscar fuentes <strong>renovables</strong> como el sol ☀️, el viento 💨 y el agua 💧, ¡que no se agotan!</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+  6. ALGORITMO
+══════════════════════════ -->
+<div class="section" id="algoritmo">
+  <div class="divider"></div>
+  <div class="section-title reveal">
+    <div class="section-emoji" style="background:rgba(251,146,60,.12);">🧩</div>
+    <div>
+      <h2 style="color:var(--c6);">¿Qué es un Algoritmo?</h2>
+      <p>Instrucciones paso a paso</p>
+    </div>
+  </div>
+
+  <div class="info-card reveal" style="border-color:rgba(251,146,60,.2);">
+    <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c6),var(--c4));"></div>
+    <h3>📋 Definición</h3>
+    <p>Un <strong style="color:var(--c6);">algoritmo</strong> es un conjunto de <strong>pasos ordenados y claros</strong> que se siguen para resolver un problema o realizar una tarea. ¡No necesita una computadora! Cualquier instrucción paso a paso es un algoritmo.</p>
+    <div class="highlight amber">🧁 Ejemplo de la vida real: una <strong>receta de cocina</strong> es un algoritmo. Tiene pasos en orden, y si los sigues bien, obtienes el resultado esperado.</div>
+  </div>
+
+  <div class="info-card reveal" style="border-color:rgba(251,146,60,.2);">
+    <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c6),var(--c4));"></div>
+    <h3>👟 Algoritmo: cómo atarse los zapatos</h3>
+    <div class="algo-steps">
+      <div class="algo-step"><div class="step-num" style="background:var(--c6);">1</div><p>Toma los dos cordones con tus manos.</p></div>
+      <div class="algo-step"><div class="step-num" style="background:var(--c6);">2</div><p>Cruza el cordón derecho sobre el izquierdo y mételo por debajo.</p></div>
+      <div class="algo-step"><div class="step-num" style="background:var(--c6);">3</div><p>Haz un lazo con un cordón.</p></div>
+      <div class="algo-step"><div class="step-num" style="background:var(--c6);">4</div><p>Rodea el lazo con el otro cordón y mételo por el hueco.</p></div>
+      <div class="algo-step"><div class="step-num" style="background:var(--c6);">5</div><p>Jala los dos lazos para apretar el nudo. ¡Listo!</p></div>
+    </div>
+    <div class="highlight amber" style="margin-top:14px;">🖥️ Las computadoras siguen algoritmos todo el tiempo. Un programador escribe los pasos y la máquina los ejecuta a gran velocidad.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+  7. RIESGOS DEL INTERNET
+══════════════════════════ -->
+<div class="section" id="riesgos">
+  <div class="divider"></div>
+  <div class="section-title reveal">
+    <div class="section-emoji" style="background:rgba(232,121,249,.12);">🛡️</div>
+    <div>
+      <h2 style="color:var(--c7);">Riesgos de Usar Incorrectamente el Internet</h2>
+      <p>Cómo protegerte en línea</p>
+    </div>
+  </div>
+
+  <div class="info-card reveal" style="border-color:rgba(232,121,249,.2);">
+    <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c7),var(--c2));"></div>
+    <h3>⚠️ Principales riesgos</h3>
+    <div class="risk-grid">
+      <div class="risk-item">
+        <div class="icon">👤</div>
+        <h4>Contacto con desconocidos</h4>
+        <p>Personas que no conocemos pueden fingir ser amigos para obtener información personal.</p>
+      </div>
+      <div class="risk-item">
+        <div class="icon">💬</div>
+        <h4>Ciberacoso</h4>
+        <p>Mensajes hirientes, amenazas o burlas enviadas por Internet.</p>
+      </div>
+      <div class="risk-item">
+        <div class="icon">📰</div>
+        <h4>Noticias falsas</h4>
+        <p>Información inventada que parece real y puede confundirnos o asustarnos.</p>
+      </div>
+      <div class="risk-item">
+        <div class="icon">🦠</div>
+        <h4>Virus y malware</h4>
+        <p>Programas dañinos que pueden entrar al dispositivo si descargamos cosas de sitios peligrosos.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-card reveal" style="border-color:rgba(232,121,249,.2);">
+    <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c7),var(--c2));"></div>
+    <h3>✅ ¿Cómo protegerse?</h3>
+    <div class="tip-item">
+      <div class="icon">👨‍👩‍👧</div>
+      <div><h4>Usa el Internet con un adulto de confianza</h4><p>Avisa siempre a un papá, mamá o maestro cuando navegas en línea.</p></div>
+    </div>
+    <div class="tip-item">
+      <div class="icon">🔒</div>
+      <div><h4>No compartas datos personales</h4><p>Nunca des tu nombre completo, dirección, teléfono o contraseñas a desconocidos.</p></div>
+    </div>
+    <div class="tip-item">
+      <div class="icon">🚫</div>
+      <div><h4>No hables con extraños</h4><p>Si alguien desconocido te escribe en línea, cuéntaselo a un adulto de inmediato.</p></div>
+    </div>
+    <div class="tip-item">
+      <div class="icon">✔️</div>
+      <div><h4>Verifica antes de compartir</h4><p>Pregunta a un adulto si una noticia o imagen es real antes de reenviarla.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+  8. CIBERACOSO
+══════════════════════════ -->
+<div class="section" id="ciberacoso">
+  <div class="divider"></div>
+  <div class="section-title reveal">
+    <div class="section-emoji" style="background:rgba(96,165,250,.12);">💬</div>
+    <div>
+      <h2 style="color:var(--c8);">Ciberacoso</h2>
+      <p>Bullying en el mundo digital</p>
+    </div>
+  </div>
+
+  <div class="info-card reveal" style="border-color:rgba(96,165,250,.2);">
+    <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c8),var(--c2));"></div>
+    <h3>❓ ¿Qué es el ciberacoso?</h3>
+    <p>El <strong style="color:var(--c8);">ciberacoso</strong> (o <em>cyberbullying</em>) es cuando alguien usa Internet, el celular u otros dispositivos digitales para <strong>molestar, amenazar, humillar o insultar</strong> a otra persona de manera repetida.</p>
+    <div class="compare" style="margin-top:14px;">
+      <div class="compare-col" style="background:rgba(248,113,113,.07);border-color:rgba(248,113,113,.25);">
+        <h4 style="color:var(--c5);">❌ Ejemplos de ciberacoso</h4>
+        <ul>
+          <li>Enviar mensajes hirientes</li>
+          <li>Publicar fotos sin permiso</li>
+          <li>Excluir a alguien de grupos</li>
+          <li>Difundir rumores falsos en línea</li>
+        </ul>
+      </div>
+      <div class="compare-col" style="background:rgba(52,211,153,.07);border-color:rgba(52,211,153,.25);">
+        <h4 style="color:var(--c3);">✅ Qué hacer si te ocurre</h4>
+        <ul>
+          <li>Cuéntaselo a un adulto de confianza</li>
+          <li>No respondas a los mensajes</li>
+          <li>Bloquea al usuario agresor</li>
+          <li>Guarda pruebas (capturas de pantalla)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="highlight" style="margin-top:14px;">💙 Recuerda: <strong>el ciberacoso no es tu culpa</strong>. Siempre pide ayuda a un adulto. ¡Nunca estás solo!</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+  9. NOTICIAS FALSAS
+══════════════════════════ -->
+<div class="section" id="fakenews">
+  <div class="divider"></div>
+  <div class="section-title reveal">
+    <div class="section-emoji" style="background:rgba(56,189,248,.12);">📰</div>
+    <div>
+      <h2 style="color:var(--c1);">Noticias Falsas (Fake News)</h2>
+      <p>Cómo identificar información falsa</p>
+    </div>
+  </div>
+
+  <div class="info-card reveal" style="border-color:rgba(56,189,248,.2);">
+    <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c1),var(--c3));"></div>
+    <h3>📰 ¿Qué son las noticias falsas?</h3>
+    <p>Las <strong style="color:var(--c1);">noticias falsas</strong> son informaciones <strong>inventadas, exageradas o sacadas de contexto</strong> que se hacen pasar por verdaderas. Se propagan muy rápido por WhatsApp, redes sociales y correos electrónicos.</p>
+    <div class="highlight red" style="margin-top:12px;">⚠️ ¡El peligro es que parecen reales! Pueden causar miedo, confusión o llevar a tomar malas decisiones.</div>
+  </div>
+
+  <div class="info-card reveal" style="border-color:rgba(56,189,248,.2);">
+    <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c1),var(--c3));"></div>
+    <h3>🕵️ ¿Cómo detectarlas? Sigue estos pasos</h3>
+    <div class="fn-steps">
+      <div class="fn-step" style="background:rgba(56,189,248,.07);border-color:rgba(56,189,248,.2);">
+        <div class="num" style="color:var(--c1);">1</div>
+        <h4>PARA 🛑</h4>
+        <p>No compartas de inmediato. Tómate un momento.</p>
+      </div>
+      <div class="fn-step" style="background:rgba(167,139,250,.07);border-color:rgba(167,139,250,.2);">
+        <div class="num" style="color:var(--c2);">2</div>
+        <h4>LEE BIEN 📖</h4>
+        <p>¿Viene de un sitio conocido y confiable?</p>
+      </div>
+      <div class="fn-step" style="background:rgba(52,211,153,.07);border-color:rgba(52,211,153,.2);">
+        <div class="num" style="color:var(--c3);">3</div>
+        <h4>VERIFICA ✔️</h4>
+        <p>Busca la misma noticia en otras fuentes o pregunta a un adulto.</p>
+      </div>
+      <div class="fn-step" style="background:rgba(251,191,36,.07);border-color:rgba(251,191,36,.2);">
+        <div class="num" style="color:var(--c4);">4</div>
+        <h4>DECIDE 🤔</h4>
+        <p>Si no puedes confirmar que es verdad, ¡no la compartas!</p>
+      </div>
+    </div>
+    <div class="highlight" style="margin-top:14px;">🌟 Ser un buen usuario de Internet significa <strong>pensar antes de compartir</strong>. ¡Tú puedes detener las mentiras digitales!</div>
+  </div>
+</div>
+
+<!-- REPASO FINAL -->
+<div class="section">
+  <div class="divider"></div>
+  <div class="info-card reveal" style="border-color:rgba(167,139,250,.3);background:linear-gradient(135deg,rgba(56,189,248,.06),rgba(167,139,250,.06));">
+    <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4),var(--c5));"></div>
+    <h3 style="font-size:1.2rem;">🌟 Resumen Rápido – Todo lo que aprendiste</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;">
+      <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:12px;">
+        <div style="font-size:1.1rem;margin-bottom:4px;">🏛️</div>
+        <p style="font-size:.82rem;color:var(--c1);font-weight:700;">Museo del Chip</p>
+        <p style="font-size:.78rem;color:var(--muted);">Muestra la historia de los microprocesadores y la tecnología digital.</p>
+      </div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:12px;">
+        <div style="font-size:1.1rem;margin-bottom:4px;">📅</div>
+        <p style="font-size:.82rem;color:var(--c2);font-weight:700;">Línea del Tiempo</p>
+        <p style="font-size:.78rem;color:var(--muted);">Hechos ordenados del más antiguo al más reciente.</p>
+      </div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:12px;">
+        <div style="font-size:1.1rem;margin-bottom:4px;">🔬</div>
+        <p style="font-size:.82rem;color:var(--c3);font-weight:700;">Ciencia y Tecnología</p>
+        <p style="font-size:.78rem;color:var(--muted);">La ciencia descubre → la tecnología aplica ese saber.</p>
+      </div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:12px;">
+        <div style="font-size:1.1rem;margin-bottom:4px;">⚙️</div>
+        <p style="font-size:.82rem;color:var(--c4);font-weight:700;">Máquinas</p>
+        <p style="font-size:.78rem;color:var(--muted);">Transforman energía para facilitar tareas. Simples y complejas.</p>
+      </div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:12px;">
+        <div style="font-size:1.1rem;margin-bottom:4px;">⛽</div>
+        <p style="font-size:.82rem;color:var(--c5);font-weight:700;">Energía No Renovable</p>
+        <p style="font-size:.78rem;color:var(--muted);">Petróleo, carbón y gas. Se agotan y contaminan.</p>
+      </div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:12px;">
+        <div style="font-size:1.1rem;margin-bottom:4px;">🧩</div>
+        <p style="font-size:.82rem;color:var(--c6);font-weight:700;">Algoritmo</p>
+        <p style="font-size:.78rem;color:var(--muted);">Pasos ordenados para resolver un problema.</p>
+      </div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:12px;">
+        <div style="font-size:1.1rem;margin-bottom:4px;">💬</div>
+        <p style="font-size:.82rem;color:var(--c8);font-weight:700;">Ciberacoso</p>
+        <p style="font-size:.78rem;color:var(--muted);">Molestar a alguien en línea. Cuéntalo a un adulto.</p>
+      </div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:12px;">
+        <div style="font-size:1.1rem;margin-bottom:4px;">📰</div>
+        <p style="font-size:.82rem;color:var(--c1);font-weight:700;">Noticias Falsas</p>
+        <p style="font-size:.78rem;color:var(--muted);">Verifica siempre antes de creer o compartir.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button id="printBtn" onclick="window.print()">🖨️ Imprimir / Guardar como PDF</button>
+
+<footer>
+  <p>📚 Guía de Informática · 4.° Grado de Primaria · Todos los derechos reservados</p>
+</footer>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+
+// Active nav pill
+const sections = document.querySelectorAll('.section[id]');
+const pills = document.querySelectorAll('.nav-pill');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if(window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  pills.forEach(p => {
+    p.classList.toggle('active', p.getAttribute('href') === '#'+cur);
+    if(p.classList.contains('active')){
+      const ac = getComputedStyle(p).getPropertyValue('--ac').trim() || '#38BDF8';
+      p.style.background = ac;
+      p.style.borderColor = ac;
+    } else {
+      p.style.background = '';
+      p.style.borderColor = '';
+    }
+  });
+});
+</script>
+</body>
+</html>
